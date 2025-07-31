@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { toast } from "sonner";
 import { Menu, X, Mail, Phone, MapPin, ArrowRight, Zap, Globe, Shield } from "lucide-react";
 
@@ -72,42 +73,125 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-card"></div>
-        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-6xl md:text-8xl font-bold mb-6">
-              <span className="gradient-text glow-text">Turning Innovation</span>
-              <br />
-              <span className="text-foreground">into Impact</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Accelerating digital and renewable solutions for inclusive growth
-            </p>
-            <Button
-              onClick={() => scrollToSection("our-work")}
-              size="lg"
-              className="glow-border group"
-            >
-              Explore Our Work
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
-        </div>
+      {/* Hero Section with Carousel */}
+      <section className="min-h-screen overflow-hidden pt-16">
+        <Carousel className="h-screen" opts={{ loop: true, align: "start" }}>
+          <CarouselContent className="h-full -ml-0">
+            <CarouselItem className="h-full pl-0">
+              <div className="relative h-full flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-card"></div>
+                <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                
+                <div className="container mx-auto px-4 text-center relative z-10">
+                  <div className="max-w-4xl mx-auto">
+                    <h1 className="text-6xl md:text-8xl font-bold mb-6">
+                      <span className="gradient-text glow-text">Turning Innovation</span>
+                      <br />
+                      <span className="text-foreground">into Impact</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                      Accelerating digital and renewable solutions for inclusive growth
+                    </p>
+                    <Button
+                      onClick={() => scrollToSection("our-work")}
+                      size="lg"
+                      className="glow-border group"
+                    >
+                      Explore Our Work
+                      <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </div>
+                </div>
 
-        {/* Floating Elements */}
-        <div className="absolute top-20 right-10 animate-pulse">
-          <Zap className="text-primary" size={40} />
-        </div>
-        <div className="absolute bottom-20 left-10 animate-pulse delay-500">
-          <Globe className="text-secondary" size={32} />
-        </div>
-        <div className="absolute top-1/2 right-20 animate-pulse delay-1000">
-          <Shield className="text-accent" size={28} />
-        </div>
+                {/* Floating Elements */}
+                <div className="absolute top-20 right-10 animate-pulse">
+                  <Zap className="text-primary" size={40} />
+                </div>
+                <div className="absolute bottom-20 left-10 animate-pulse delay-500">
+                  <Globe className="text-secondary" size={32} />
+                </div>
+                <div className="absolute top-1/2 right-20 animate-pulse delay-1000">
+                  <Shield className="text-accent" size={28} />
+                </div>
+              </div>
+            </CarouselItem>
+
+            <CarouselItem className="h-full pl-0">
+              <div className="relative h-full flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-background to-purple-900/20"></div>
+                <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                
+                <div className="container mx-auto px-4 text-center relative z-10">
+                  <div className="max-w-4xl mx-auto">
+                    <h1 className="text-6xl md:text-8xl font-bold mb-6">
+                      <span className="gradient-text glow-text">Digital</span>
+                      <br />
+                      <span className="text-foreground">Transformation</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                      Leading organizations through comprehensive digital evolution with cutting-edge technology
+                    </p>
+                    <Button
+                      onClick={() => scrollToSection("consulting")}
+                      size="lg"
+                      className="glow-border group"
+                    >
+                      Learn More
+                      <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Different Floating Elements */}
+                <div className="absolute top-20 left-10 animate-pulse">
+                  <Globe className="text-blue-400" size={40} />
+                </div>
+                <div className="absolute bottom-20 right-10 animate-pulse delay-500">
+                  <Zap className="text-purple-400" size={32} />
+                </div>
+              </div>
+            </CarouselItem>
+
+            <CarouselItem className="h-full pl-0">
+              <div className="relative h-full flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-green-900/20 via-background to-teal-900/20"></div>
+                <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                
+                <div className="container mx-auto px-4 text-center relative z-10">
+                  <div className="max-w-4xl mx-auto">
+                    <h1 className="text-6xl md:text-8xl font-bold mb-6">
+                      <span className="gradient-text glow-text">Sustainable</span>
+                      <br />
+                      <span className="text-foreground">Innovation</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+                      Creating environmentally conscious solutions for climate, energy, and food security
+                    </p>
+                    <Button
+                      onClick={() => scrollToSection("our-work")}
+                      size="lg"
+                      className="glow-border group"
+                    >
+                      Get Started
+                      <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Nature-themed Floating Elements */}
+                <div className="absolute top-20 right-10 animate-pulse">
+                  <div className="text-green-400 text-4xl">🌱</div>
+                </div>
+                <div className="absolute bottom-20 left-10 animate-pulse delay-500">
+                  <div className="text-teal-400 text-3xl">🌍</div>
+                </div>
+              </div>
+            </CarouselItem>
+          </CarouselContent>
+          
+          <CarouselPrevious className="left-4 bg-background/80 border-border/50 hover:bg-background" />
+          <CarouselNext className="right-4 bg-background/80 border-border/50 hover:bg-background" />
+        </Carousel>
       </section>
 
       {/* Who We Are Section */}
