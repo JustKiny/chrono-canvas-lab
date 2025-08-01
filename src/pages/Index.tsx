@@ -1,16 +1,28 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { toast } from "sonner";
 import { Menu, X, Mail, Phone, MapPin, ArrowRight, Zap, Globe, Shield } from "lucide-react";
 
 const Index = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [api, setApi] = useState<CarouselApi>();
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+
+  // Auto-play functionality
+  useEffect(() => {
+    if (!api) return;
+
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 4000); // Change slide every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [api]);
 
   const onSubmit = (data: any) => {
     console.log("Form submitted:", data);
@@ -75,7 +87,7 @@ const Index = () => {
 
       {/* Hero Section with Carousel */}
       <section className="min-h-screen overflow-hidden pt-16">
-        <Carousel className="h-screen" opts={{ loop: true, align: "start" }}>
+        <Carousel className="h-screen" opts={{ loop: true, align: "start" }} setApi={setApi}>
           <CarouselContent className="h-full -ml-0">
             <CarouselItem className="h-full pl-0">
               <div className="relative h-full flex items-center justify-center">
