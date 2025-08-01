@@ -377,7 +377,7 @@ const Index = () => {
                     <Mail className="text-primary" size={24} />
                     <div>
                       <h3 className="font-semibold">Email</h3>
-                      <p className="text-muted-foreground">contact@altinnova.org</p>
+                      <p className="text-muted-foreground">info@altinnova.ke</p>
                     </div>
                   </div>
                 </CardContent>
@@ -389,7 +389,7 @@ const Index = () => {
                     <Phone className="text-primary" size={24} />
                     <div>
                       <h3 className="font-semibold">Phone</h3>
-                      <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                      <p className="text-muted-foreground">+254727717835</p>
                     </div>
                   </div>
                 </CardContent>
@@ -401,7 +401,7 @@ const Index = () => {
                     <MapPin className="text-primary" size={24} />
                     <div>
                       <h3 className="font-semibold">Address</h3>
-                      <p className="text-muted-foreground">123 Innovation Drive<br />Tech City, TC 12345</p>
+                      <p className="text-muted-foreground">Ongata Mall, Ongata Rongai<br />P.O Box 266 - 00511<br />Ongata Rongai, Kenya</p>
                     </div>
                   </div>
                 </CardContent>
